@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strata-ocr"
+version = "0.1.0"
+description = "Windows/Local LLM (Strata + Qwen4-35B-A3B) Japanese book and print OCR CLI tool"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0.0",
+    "pillow-heif>=0.18.0",
+    "opencc>=1.1.9",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+strata-ocr = "strata_ocr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["strata_ocr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
